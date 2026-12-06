@@ -2,3 +2,11 @@
 [build]
   command = ""
   publish = "smvcore 5"
+
+# Previews (pull requests og branches) må ikke indekseres af søgemaskiner.
+# Produktion bruger stadig build.command = "" og røres ikke.
+[context.deploy-preview]
+  command = "sed -i 's#content=\"index, follow\"#content=\"noindex, nofollow\"#' 'smvcore 5/index.html' 'smvcore 5/privatlivspolitik.html' && printf 'User-agent: *\\nDisallow: /\\n' > 'smvcore 5/robots.txt'"
+
+[context.branch-deploy]
+  command = "sed -i 's#content=\"index, follow\"#content=\"noindex, nofollow\"#' 'smvcore 5/index.html' 'smvcore 5/privatlivspolitik.html' && printf 'User-agent: *\\nDisallow: /\\n' > 'smvcore 5/robots.txt'"
